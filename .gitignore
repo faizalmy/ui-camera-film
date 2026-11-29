@@ -5,3 +5,7 @@ public/*.html
 .DS_Store
 .claude/
 __pycache__/
+public/fonts/
+public/shots/
+public/takes/
+public/audio/

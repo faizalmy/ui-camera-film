@@ -1,6 +1,6 @@
 ---
 name: ui-camera-film
-description: Film any web page or React UI in the Ultramock style with Remotion - a slow tilted 3D camera with shallow depth of field, cut shots that lift from black, component layers that build in one by one (rise, tick fill, wipe, line draw, bar grow, count up, odometer roll), and a slow light wave that lights component outlines during builds, slides and clicks. Works on a captured URL (any site) or a live React component in "drive" mode. Use when asked for "the Ultramock style", a "3D camera on the UI" shot, a cinematic tilted product/website film with depth of field, a build-in or light-wave animation of a page's components, or to reuse the ui-camera-film rig on another page or block.
+description: Film any web page or React UI in the Ultramock style with Remotion - a slow tilted 3D camera with shallow depth of field, cut shots that lift from black, component layers that build in one by one (rise, tick fill, wipe, line draw, bar grow, count up, odometer roll), and a slow light wave that lights component outlines during builds, slides and clicks. Works on a captured URL (any site) or a live React component in "drive" mode. Use when asked for "the Ultramock style", a "3D camera on the UI" shot, a cinematic tilted product/website film with depth of field, a build-in or light-wave animation of a page's components, or to reuse the ui-camera-film rig on another page or block. Also makes vertical slide reels (a template or product "what you get" reel) from live filmed component takes.
 metadata:
   author: faizal
 ---
@@ -112,6 +112,23 @@ choreography only; install the blocks yourself with the shadcn CLI and a license
 - **Translucent panels glow through the DOF blur:** both copies sit on the same opaque plate (built in).
 - **Multi-card subjects:** `slab={false}`, so the gap between cards stays bay colour.
 
+## Slide reel (vertical "what you get" reel, live component takes)
+
+A second composition for 1080x1920 reels: an intro (tilted screen, push-in), numbered slides (label,
+two-weight headline, one line of body, one visual), a fixed footer and an end card, all on one ground.
+Motion is measured frame by frame from a reference reel (`src/reel/spec.ts`); look and copy live in the
+project's `reel.ts`. Each visual is a **take**: `scripts/film.py` films the page's core component in use
+(the engine's build-in injected into the live page, then real clicks, typing, scrolls, a drawn cursor),
+frame-stepped on a faked page clock, so takes are smooth at any screenshot speed. A follow camera (`cam` beats) eases onto each
+component as it is used, so one take can show every control on a page; a `list` slide covers "what you get". On a music bed (`music` in
+`reel.ts`, `bpm` in `takes.json`) slides start on bar lines, every click lands on a beat with a soft tap
+(`scripts/taps.py` pre-mixes them sample-accurate), and the ReUI dot replaces the arrow cursor. The footer stays
+clear of the platform caption zone (bottom 20%, right 12%); zoomed takes feather their cut edges.
+Before posting: `scripts/check_takes.py` (every click visible and readable), render at 10 Mbps,
+`scripts/export.py` (-14 LUFS, true peak under -1 dBTP, bt709, never overwrites), then the review checklist.
+Full spec, take recipe, export and verification: `references/slide-reel.md`. Worked example:
+`examples/reui-robot-fleet-reel/` (a ReUI template, nine takes).
+
 ## Gotchas
 
 - Grain sits under the plane, never over the UI.
@@ -123,3 +140,5 @@ choreography only; install the blocks yourself with the shadcn CLI and a license
 - Use `--image-format=png` for sequences when comparing frames (the config renders JPEG).
 - Fixed/sticky elements in a capture have offsetParent null: target their children or skip them.
 - `rm` of a glob after `cd` is blocked by the safety check: write stills into a fresh `out/` folder.
+- zsh reads `$v:a`, `$v:h`, `$v:t` as path modifiers: in a loop over filter values write `${v}:attack=...`,
+  or every ffmpeg call fails and a stale output file gets measured instead.

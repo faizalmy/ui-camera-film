@@ -38,6 +38,8 @@ function count(el: HTMLElement, p: number) {
   // The original text lives on the element; the node is rewritten from it.
   if (el.dataset.buildText === undefined) el.dataset.buildText = node.nodeValue ?? ""
   const text = el.dataset.buildText
+  // Not quantities: clock times (3:40), versions (4.2.1), ids (ORD-67321) stay as they are.
+  if (/\d:\d|\d\.\d+\.\d|[A-Za-z]-\d/.test(text)) return
   const m = text.match(/\d[\d,]*(\.\d+)?/)
   if (!m) return
   const dec = m[1] ? m[1].length - 1 : 0

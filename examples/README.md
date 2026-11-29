@@ -11,3 +11,11 @@ and not included: install them with the shadcn CLI and your license, then add a 
   waves on zoomed shots, the ruler drag and every click), with seeked block transitions in `UsagePanel.tsx`.
 - `reui-agent-activity/`: copy `Camera.tsx`, `Flat.tsx`, `timeline.ts` into `src/`, `Panel.tsx` into
   `src/layers/`, and merge `rig-agent.ts` into `src/rig.ts`.
+
+# Example: a slide reel from live takes
+
+- `reui-robot-fleet-reel/`: the ReUI Robot Fleet template (robot-fleet.reui.io) as a vertical reel.
+  Copy `reel.ts` into `src/reel/`, merge `Root.tsx` into `src/Root.tsx`, put `takes.json` at the project
+  root, then `python3 scripts/film.py takes.json public/takes` (eight takes, about 6 minutes). The display
+  face is Sentient (Fontshare, free licence): download its 300 and 700 woff2 into `public/fonts/`.
+  See `references/slide-reel.md`.
