@@ -1,6 +1,6 @@
 ---
 name: ui-camera-film
-description: Film any web page or React UI in the Ultramock style with Remotion - a slow tilted 3D camera with shallow depth of field, cut shots that lift from black, component layers that build in one by one (rise, tick fill, wipe, line draw, bar grow, count up, odometer roll), and a slow light wave that lights component outlines during builds, slides and clicks. Works on a captured URL (any site) or a live React component in "drive" mode. Use when asked for "the Ultramock style", a "3D camera on the UI" shot, a cinematic tilted product/website film with depth of field, a build-in or light-wave animation of a page's components, or to reuse the ui-camera-film rig on another page or block. Also makes vertical slide reels (a template or product "what you get" reel) from live filmed component takes.
+description: Film any web page or React UI in the Ultramock style with Remotion - a slow tilted 3D camera with shallow depth of field, cut shots that lift from black, component layers that build in one by one (rise, tick fill, wipe, line draw, bar grow, count up, odometer roll), and a slow light wave that lights component outlines during builds, slides and clicks. Works on a captured URL (any site) or a live React component in "drive" mode. Use when asked for "the Ultramock style", a "3D camera on the UI" shot, a cinematic tilted product/website film with depth of field, a build-in or light-wave animation of a page's components, or to reuse the ui-camera-film rig on another page or block. Also makes vertical slide reels (a template or product "what you get" reel) from live filmed component takes, and "skeleton build" films (the uiximran style: finished screens drop to skeleton, then one flat continuous camera tours each live block while it builds - title types, cards fade up, figures count, charts wipe, rows fill - and pulls back; light or dark, 1-4 screens).
 metadata:
   author: faizal
 ---
@@ -128,6 +128,17 @@ Before posting: `scripts/check_takes.py` (every click visible and readable), ren
 `scripts/export.py` (-14 LUFS, true peak under -1 dBTP, bt709, never overwrites), then the review checklist.
 Full spec, take recipe, export and verification: `references/slide-reel.md`. Worked example:
 `examples/reui-robot-fleet-reel/` (a ReUI template, nine takes).
+
+## Skeleton build (flat camera, live blocks, no Remotion)
+
+A different grammar from the tilted rig: one continuous flat camera over a canvas of 1-4 live screens, after
+x.com/uiximran/status/2129933172746129593. The finished screens float on a plain canvas, drop to skeleton,
+then each screen builds while the camera visits it: a title close-up while the title types, then a glide
+across each row of cards (panning wide rows) as covers lift, figures count up, charts wipe in and rows fill.
+It ends on a pull-back to the finished set. Silent, 1600x1200, 30 fps, light or dark (`THEME`).
+`THEME=light python3 template/scripts/skeleton_build.py out <preview-url> [...]` (Playwright, frame-stepped,
+no checkout). Measured beats, how it works, the rules it taught and the check list are in
+`references/skeleton-build.md`; worked example: `examples/reui-ai-ops-build/`.
 
 ## Gotchas
 

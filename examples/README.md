@@ -19,3 +19,8 @@ and not included: install them with the shadcn CLI and your license, then add a 
   root, then `python3 scripts/film.py takes.json public/takes` (eight takes, about 6 minutes). The display
   face is Sentient (Fontshare, free licence): download its 300 and 700 woff2 into `public/fonts/`.
   See `references/slide-reel.md`.
+
+# Example: a skeleton build film
+
+- `reui-ai-ops-build/`: four ReUI AI Ops Pro blocks filmed live with `template/scripts/skeleton_build.py`
+  (no Remotion project needed). See `references/skeleton-build.md`.
